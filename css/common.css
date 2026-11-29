@@ -25,7 +25,7 @@ body {
 }
 
 /* pealkirjade font */
-h1, h2, h3, {
+h1, h2, h3 {
     color: var(--color-purple);
     font-family: var(--font-heading);
     margin-bottom: 12px;
