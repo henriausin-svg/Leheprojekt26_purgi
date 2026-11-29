@@ -60,11 +60,6 @@
     margin-bottom: 16px;
 }
 
-.map-intro p {
-    font-size: 15px;
-    line-height: 1.7;
-}
-
 /* kaardi osa */
 .map-section {
     margin-top: 40px;
@@ -134,12 +129,6 @@
     z-index: 1;
 }
 
-.map-instructions li {
-    font-size: 16px;
-    line-height: 1.6;
-}
-
-
 .map-instructions ul {
     padding-left: 40px;
 }
@@ -159,7 +148,6 @@
 }
 
 .markeri-legend li {
-    font-size: 16px;
     margin-bottom: 8px;
     line-height: 1.6;
 }

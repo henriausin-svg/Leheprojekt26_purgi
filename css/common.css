@@ -22,6 +22,7 @@ body {
     background-color: var(--color-background);
     font-family: var(--font-main);
     line-height: 1.6;
+    font-size: 18px;
 }
 
 /* pealkirjade font */
@@ -117,37 +118,4 @@ img {
 
 input, button, textarea, select {
     font-family: var(--font-main);
-}
-
-.hero-kirjeldus {
-    max-width: 650px;
-    margin: 25px auto 0;
-    font-size: 18px;
-    line-height: 1.7;
-    color: #555555;
-}
-.hero h1 span {
-    display: block;
-    color: #9c3a9c;
-}
-.hero-lingid {
-    margin-top: 30px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 20px;
-    flex-wrap: wrap;
-}
-
-.hero-lingid a {
-    min-width: 200px;
-    padding: 16px 30px;
-    border-radius: 12px;
-    background-color: var(--color-purple);
-    color: white;
-    font-size: 18px;
-    font-weight: bold;
-    text-align: center;
-    box-shadow: 0 8px 20px rgba(106, 27, 106, 0.18);
-    transition: 0.2s ease;
 }

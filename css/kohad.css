@@ -231,11 +231,13 @@
 }
 
 .koha-kirjeldus {
-    color: #555555;
-    font-size: 15px;
-    line-height: 1.6;
+    font-size: 16px;
+    line-height: 1.4;
     text-align: left;
     margin-top: 5px;
+    color: var(--color-text);
+    overflow-wrap: break-word;
+    hyphens: auto;
 }
 
 /* peidab otsingus mitte sobivad kohad */
