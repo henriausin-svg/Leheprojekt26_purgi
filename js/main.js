@@ -1,35 +1,46 @@
 // kohad lehe otsingukasti js, autor: Henri
+// koostamiseks on peamiselt kasutatud mdn dokumentatsiooni
+// https://developer.mozilla.org/en-US/docs/Web/API/Element/input_event
+// https://developer.mozilla.org/en-US/docs/Web/API/Document/querySelectorAll
 
-// ootab kuni html on täielikult laetud
-document.addEventListener("DOMContentLoaded", function () {
+// leiab otsingukasti, loetelu kohad
+const otsingukast = document.getElementById("koha-otsing");
+const kohad = document.querySelectorAll(".tulp li");
 
-    const otsingukast = document.getElementById("koha-otsing");
-    const kohad = document.querySelectorAll(".tulp li");
-
-    // kui otsinguväli puudub, lõpetab skripti töö
-    if (!otsingukast || kohad.length === 0) {
-        return;
-    }
+// kontrollib html elemente
+// kui otsingukasti või kohti pole, lõpetab töö
+if (!otsingukast || kohad.length === 0) {
+} else {
 
     // reageerib sisestusele
     otsingukast.addEventListener("input", function () {
 
-        // sisend väiketöhtedeks
+        // otsingusõna väiketähtedeks
         const otsisona = otsingukast.value
             .trim()
             .toLocaleLowerCase("et");
 
-        // vaatab iga kohta eraldi
+        // kontrollib ükshaaval loetelu kohti
         kohad.forEach(function (koht) {
-            const kohanimi = koht.querySelector(".koha-link").textContent;
 
-            // kontrollib kas koha nimi sisaldab otsitavat teksti
-            const sobib = kohanimi
-                .toLocaleLowerCase("et")
-                .includes(otsisona);
+            // leiab koha nime sisaldava lingi
+            const kohaLink = koht.querySelector(".koha-link");
 
-            // peidab mitte sobivad kohad
+            // jätab koha vahele, kui puudub nime link
+            if (!kohaLink) {
+                return;
+            }
+
+            // koha nimi väiketähtedeks
+            const kohanimi = kohaLink.textContent
+                .trim()
+                .toLocaleLowerCase("et");
+
+            // kontrollib kas koha nimi sisaldab otsingusõna
+            const sobib = kohanimi.includes(otsisona);
+
+            //peidab mitte sobivad kohad
             koht.hidden = !sobib;
         });
     });
-});
+}

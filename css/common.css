@@ -1,7 +1,6 @@
 :root {
     --font-main: Arial, Helvetica, sans-serif;
     --font-heading: "Trebuchet MS", Arial, sans-serif;
-    --font-original: "Times New Roman", Times, serif;
 
     --color-background: honeydew;
     --color-purple: #6a1b6a;
@@ -25,15 +24,10 @@ body {
     font-size: 18px;
 }
 
-/* pealkirjade font */
 h1, h2, h3 {
     color: var(--color-purple);
     font-family: var(--font-heading);
     margin-bottom: 12px;
-}
-
-.font-original {
-    font-family: var(--font-original);
 }
 
 /* lingid */
@@ -99,7 +93,6 @@ img {
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
 }
 
-/* praegune leht */
 .menyy a[aria-current="page"] {
     background-color: #b27ad5;
     color: white;

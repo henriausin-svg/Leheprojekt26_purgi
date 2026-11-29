@@ -1,6 +1,6 @@
-//kaardi js, kood on koostatud Henri poolt peamiselt jälgides leafletjs lehe juhiseid
+//kaardi js, kood on koostatud üldiselt Henri poolt, jälgides peamiselt leafletjs lehe juhiseid
 
-// keskpunkt (allikas https://leafletjs.com/examples/quick-start/)
+// loob kaardi html elemendi, paneb keskpunkti ja algse zoomi taseme (allikas https://leafletjs.com/examples/quick-start/)
 const map = L.map("map").setView([58.378, 26.729], 13);
 
 // openstreetmapi kaardikiht (allikas https://leafletjs.com/examples/quick-start/)
@@ -10,7 +10,7 @@ L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
 }).addTo(map);
 
 // kohtade loend
-const kohad = [
+const kaardikohad = [
     {
         id: "toomemagi",
         nimi: "Toomemägi",
@@ -257,7 +257,7 @@ const kategooriaVärvid = {
 
 
 // igale kohale värviline marker
-kohad.forEach(function (koht) {
+kaardikohad.forEach(function (koht) {
     // võtab kategooriale vastava värvi
     const värv = kategooriaVärvid[koht.kategooria];
     // loob markeri
@@ -287,7 +287,7 @@ kohad.forEach(function (koht) {
 });
 
 
-// kontrollib, kas kasutaja tuli kaardile koha lingilt
+// kontrollib, kas kasutaja tuli kaardile koha lingilt (https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams)
 const urlParameetrid = new URLSearchParams(window.location.search);
 const valitudKoht = urlParameetrid.get("koht");
 
@@ -300,7 +300,8 @@ if (valitudKoht && markerid[valitudKoht]) {
         map.setView(valitud[0].getLatLng(), 16);
         valitud[0].openPopup();
     } else {
-        // peidab kõik teised markerid, removeLayer allikas: https://leafletjs.com/reference
+    
+        // peidab kõik teised markerid, removeLayeri allikas: https://leafletjs.com/reference
         for (const id in markerid) {
             if (id !== valitudKoht) {
                 markerid[id].forEach(function (marker) {
@@ -309,7 +310,7 @@ if (valitudKoht && markerid[valitudKoht]) {
             }
         }
 
-        // suumib nii, et kõik valitud kohad mahuvad kaardile, fitBounds allikas: https://leafletjs.com/reference
+        // zoomib nii, et kõik valitud kohad mahuvad kaardile, fitBounds allikas: https://leafletjs.com/reference
         const asukohad = valitud.map(function (marker) {
             return marker.getLatLng();
         });
