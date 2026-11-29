@@ -126,15 +126,9 @@ input, button, textarea, select {
     line-height: 1.7;
     color: #555555;
 }
-
-.hero h1::after {
-    content: "";
+.hero h1 span {
     display: block;
-    width: 70px;
-    height: 4px;
-    margin: 15px auto 0;
-    background-color: var(--color-purple);
-    border-radius: 10px;
+    color: #9c3a9c;
 }
 .hero-lingid {
     margin-top: 30px;
